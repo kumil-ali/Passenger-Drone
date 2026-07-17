@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Drone Copilot — Passenger Drone Assistant</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-glyph">✦</span>
+        <span class="brand-name">Drone Copilot</span>
+      </div>
+
+      <button class="new-chat-btn" id="restartBtn">
+        <span class="plus">+</span> New conversation
+      </button>
+
+      <div class="sidebar-section">
+        <div class="sidebar-heading">Project files</div>
+        <ul class="file-list" id="fileList"></ul>
+      </div>
+
+      <div class="sidebar-footer">
+        Passenger‑Drone project<br />
+        <span class="muted">Local, offline assistant — no data leaves your machine.</span>
+      </div>
+    </aside>
+
+    <main class="chat-panel">
+      <header class="chat-header">
+        <div class="chat-header-title">
+          <h1>Passenger Drone Copilot</h1>
+          <p>Answer a few questions and I'll put together a build plan.</p>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </header>
+
+      <div class="messages" id="messages"></div>
+
+      <div class="quick-replies" id="quickReplies"></div>
+
+      <form class="composer" id="composerForm">
+        <input
+          type="text"
+          id="composerInput"
+          class="composer-input"
+          placeholder="Type your answer, or pick a suggestion above…"
+          autocomplete="off"
+        />
+        <button type="submit" class="send-btn" id="sendBtn" aria-label="Send">
+          ➤
+        </button>
+      </form>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
