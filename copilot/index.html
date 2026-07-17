@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Passenger Drone Copilot · MEC 203</title>
+    <meta
+      name="description"
+      content="Ask questions about the MEC 203 Passenger Drone design and get Copilot-style answers from the project materials."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M12 2c.6 0 1 .4 1 1v2.1l3.2-1.9c.5-.3 1.2-.1 1.5.4.3.5.1 1.2-.4 1.5L14 7.2l3.3.9c.6.2.9.8.7 1.4-.2.6-.8.9-1.4.7L13 9.4v2.3l3.5 2c.5.3.7 1 .4 1.5-.3.5-1 .7-1.5.4L13 13.4V17h2.5c.6 0 1 .4 1 1s-.4 1-1 1H8.5c-.6 0-1-.4-1-1s.4-1 1-1H11v-3.6l-2.4 1.4c-.5.3-1.2.1-1.5-.4-.3-.5-.1-1.2.4-1.5l3.5-2V9.4L7.4 10.2c-.6.2-1.2-.1-1.4-.7-.2-.6.1-1.2.7-1.4L10 7.2 6.7 5.1c-.5-.3-.7-1-.4-1.5.3-.5 1-.7 1.5-.4L11 5.1V3c0-.6.4-1 1-1z"
+              />
+            </svg>
+          </div>
+          <div class="brand-copy">
+            <h1>Passenger Drone Copilot</h1>
+            <p>MEC 203 · Group 12 · reads your questions, returns design answers</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button type="button" class="icon-btn" id="demoBtn" title="Watch Copilot read sample questions">
+            Run demo
+          </button>
+          <button type="button" class="icon-btn" id="speakBtn" title="Speak answers aloud">
+            Voice off
+          </button>
+          <button type="button" class="icon-btn" id="clearBtn" title="Clear conversation">
+            New chat
+          </button>
+        </div>
+      </header>
+
+      <div class="demo-banner" id="demoBanner" role="status">
+        <span id="demoBannerText">Demo mode: Copilot will read sample questions and answer them.</span>
+        <button type="button" id="stopDemoBtn">Stop</button>
+      </div>
+
+      <main class="chat-shell" aria-label="Passenger Drone chat">
+        <div class="chat-scroll" id="chatScroll">
+          <section class="welcome" id="welcome">
+            <div class="welcome-orb" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M4 12a8 8 0 0 1 8-8h1v2h-1a6 6 0 1 0 6 6v-1h2v1a8 8 0 1 1-16 0zm10-7 1.5 3H19l-2.7 2 1 3.2L12 11.5 7.7 13.2l1-3.2L6 8h3.5L11 5h3z"
+                />
+              </svg>
+            </div>
+            <h2>Ask me about the passenger drone</h2>
+            <p>
+              I read your question, match it to the MEC 203 design package, then stream a
+              structured answer—like Copilot—covering inspirations, boarding, materials, and ISO fits.
+            </p>
+            <div class="suggestions" id="suggestions"></div>
+          </section>
+        </div>
+
+        <div class="status-line" aria-live="polite">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">Ready · ask a question or run the demo</span>
+        </div>
+
+        <form class="composer" id="composer" autocomplete="off">
+          <button type="button" class="mic-btn" id="micBtn" title="Speak your question" aria-label="Voice input">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21H9v2h6v-2h-2v-3.1A7 7 0 0 0 19 11h-2z"
+              />
+            </svg>
+          </button>
+          <textarea
+            id="input"
+            rows="1"
+            placeholder="Ask about doors, props, fits, materials…"
+            aria-label="Message"
+          ></textarea>
+          <button type="submit" class="send-btn" id="sendBtn" aria-label="Send" disabled>
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3.4 20.6 21 12 3.4 3.4 3 10l11 2-11 2z" />
+            </svg>
+          </button>
+        </form>
+      </main>
+
+      <p class="footer-note">
+        Grounded in Group 12 project materials · not connected to a live LLM API
+      </p>
+    </div>
+
+    <script src="./knowledge.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
